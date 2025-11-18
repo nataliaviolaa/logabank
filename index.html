@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Tabungan LogaBank🏦💰</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <h2 id="popup-title"></h2>
+      <p id="popup-message"></p>
+      <button class="close-btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <h2>Menu LOGABANK</h2>
+    <ul>
+      <li onclick="showPage('calculator')">KALKULATOR</li>
+      <li onclick="showPage('anggota')">Anggota Kelompok</li>
+      <li onclick="showPage('penjelasan')">Penjelasan Konsep Logaritma</li>
+      <li onclick="showPage('tips-menabung')">Tips Menabung</li>
+    </ul>
+  </div>
+
+  <div class="main">
+
+    <div id="calculator" class="page active">
+      <div class="container">
+        <h1>Kalkulator Tabungan LogaBank🏦💰</h1>
+        <select id="operation">
+          <option value="time">Hitung waktu (tahun)</option>
+          <option value="finalAmount">Hitung jumlah akhir</option>
+          <option value="rate">Hitung bunga per tahun</option>
+        </select>
+
+        <input id="P" type="number" placeholder="Jumlah awal (P)">
+        <input id="r" type="number" placeholder="Suku bunga (%)">
+        <select id="freq">
+          <option value="1">Tahunan (1x per tahun)</option>
+          <option value="12">Bulanan (12x per tahun)</option>
+          <option value="365">Harian (365x per tahun)</option>
+          </select>
+
+        <input id="t" type="number" placeholder="Lama menabung (t)">
+        <input id="A" type="number" placeholder="Target akhir (A)">
+
+        <button onclick="calculate()">Hitung</button>
+
+        <div class="result" id="result"></div>
+      </div>
+    </div>
+
+<div id="anggota" class="page">
+  <div class="team-section">
+    <h1 class="team-title">Anggota Kelompok</h1>
+
+    <div class="team-container">
+      <div class="team-card">
+        <img src="callista.jpg" class="team-photo">
+        <div class="team-name">Callista<br>X-3/6</div>
+      </div>
+
+      <div class="team-card">
+        <img src="foto2.jpg" class="team-photo">
+        <div class="team-name">Cia<br>X-3/16</div>
+      </div>
+
+      <div class="team-card">
+        <img src="joanna.jpg" class="team-photo">
+        <div class="team-name">Joanna<br>X-3/27</div>
+      </div>
+
+      <div class="team-card">
+        <img src="violaa.jpg" class="team-photo">
+        <div class="team-name">Viola<br>X-3/30</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="penjelasan" class="page">
+  <div class="log-section">
+    <h1 class="log-title">✨ Penjelasan Konsep Logaritma</h1>
+    <p class="log-intro">
+      Logaritma digunakan dalam pertumbuhan, pH, gempa, desibel, dan bunga majemuk. 
+      Berikut sifat-sifat penting logaritma yang wajib kamu tau!:
+    </p>
+
+    <div class="log-grid">
+      <div class="log-card">
+        <div class="log-icon">✖️</div>
+        <h3>Sifat Perkalian</h3>
+        <p><b>Rumus:</b> log<sub>a</sub>(MN) = log<sub>a</sub>M + log<sub>a</sub>N</p>
+        <p><b>Makna:</b> log dari hasil kali → penjumlahan</p>
+        <p><b>Contoh:</b> log<sub>2</sub>(8×4) = 3 + 2 = 5</p>
+      </div>
+
+      <div class="log-card">
+        <div class="log-icon">➗</div>
+        <h3>Sifat Pembagian</h3>
+        <p><b>Rumus:</b> log<sub>a</sub>(M/N) = log<sub>a</sub>M − log<sub>a</sub>N</p>
+        <p><b>Makna:</b> log dari hasil bagi → pengurangan</p>
+        <p><b>Contoh:</b> log<sub>3</sub>(27/3) = 3 − 1 = 2</p>
+      </div>
+
+      <div class="log-card">
+        <div class="log-icon">⚡</div>
+        <h3>Sifat Pangkat</h3>
+        <p><b>Rumus:</b> log<sub>a</sub>(M<sup>k</sup>) = k · log<sub>a</sub>M</p>
+        <p><b>Makna:</b> pangkat turun → dikali depan</p>
+        <p><b>Contoh:</b> log<sub>5</sub>(25²) = 2 × 2 = 4</p>
+      </div>
+
+      <div class="log-card">
+        <div class="log-icon">🔁</div>
+        <h3>Perubahan Basis</h3>
+        <p><b>Rumus:</b> log<sub>a</sub>M = log M / log a</p>
+        <p><b>Makna:</b> mempermudah hitungan log basis aneh</p>
+        <p><b>Contoh:</b> log<sub>2</sub>7 = log 7 / log 2</p>
+      </div>
+
+      <div class="log-card">
+        <div class="log-icon">1️⃣</div>
+        <h3>Logaritma dari 1</h3>
+        <p><b>Rumus:</b> log<sub>a</sub>1 = 0</p>
+        <p><b>Alasan:</b> a<sup>0</sup> = 1</p>
+      </div>
+
+      <div class="log-card">
+        <div class="log-icon">🅰️</div>
+        <h3>Logaritma dari Basisnya</h3>
+        <p><b>Rumus:</b> log<sub>a</sub>a = 1</p>
+        <p><b>Alasan:</b> a<sup>1</sup> = a</p>
+      </div>
+    </div>
+
+    <div class="log-extra">
+      <h2>🔍 Hubungan dengan Bunga Majemuk</h2>
+      <p>
+        Logaritma dipakai untuk mencari <b>t</b> atau <b>r</b> dalam rumus: <br><br>
+        <b>A = P(1 + r)<sup>t</sup></b><br><br>
+        Saat ada pangkat, logaritma membantu menguraikan.
+      </p>
+    </div>
+</div>
+</div>
+
+<div id="tips-menabung" class="page">
+    <h2 class="tips-title">💰 Tips Menabung yang Efektif</h2>
+    <h3>Sumber: IDN Times Jawa Tengah (2023)</h3>
+        <div class="tip-card">
+            <h3>1. Tentukan Tujuan Menabung</h3>
+            <p>Mulai dengan tujuan yang jelas, seperti beli HP, liburan, atau dana darurat.</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>2. Gunakan Metode 50/30/20</h3>
+            <p>50% kebutuhan, 30% keinginan, 20% tabungan.</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>3. Pisahkan Rekening Menabung</h3>
+            <p>Supaya nggak tergoda ambil uang, pakai rekening khusus tabungan.</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>4. Mulai dari Nominal Kecil</h3>
+            <p>Yang penting konsisten, meskipun hanya Rp 5.000/hari.</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>5. Catat Pemasukan & Pengeluaran</h3>
+            <p>Pakai aplikasi notes untuk kontrol uangmu.</p>
+        </div>
+
+        <div class="tip-card">
+            <h3>6. Hindari Impulse Buying</h3>
+            <p>Terapkan “tunggu 24 jam” sebelum membeli barang.</p>
+        </div>
+    </div>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>
